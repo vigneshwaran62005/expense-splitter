@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Splitter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>SplitIt</h1>
+            <p>Effortless Expense Splitting</p>
+        </header>
+
+        <main>
+            <div class="card participants-section">
+                <h2>Participants</h2>
+                <div class="input-group">
+                    <input type="text" id="participant-name" placeholder="Enter name (e.g., Alice)">
+                    <button id="add-participant-btn" class="btn-primary">Add</button>
+                </div>
+                <div id="participants-list" class="tags-container">
+                    <!-- Participant tags will appear here -->
+                    <p class="empty-state">No participants yet.</p>
+                </div>
+            </div>
+
+            <div class="card expense-section">
+                <h2>Add Expense</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="expense-desc">Description</label>
+                        <input type="text" id="expense-desc" placeholder="e.g., Dinner">
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-amount">Amount ($)</label>
+                        <input type="number" id="expense-amount" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-payer">Paid By</label>
+                        <select id="expense-payer">
+                            <option value="" disabled selected>Select Payer</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="add-expense-btn" class="btn-secondary" disabled>Add Expense</button>
+            </div>
+
+            <div class="grid-2-col">
+                <div class="card history-section">
+                    <h2>History</h2>
+                    <ul id="expense-list" class="list-container">
+                        <li class="empty-state-list">No expenses recorded.</li>
+                    </ul>
+                </div>
+
+                <div class="card settlement-section">
+                    <h2>Settlement</h2>
+                    <div id="settlement-results">
+                        <p class="empty-state-text">Add expenses to see who owes whom.</p>
+                    </div>
+                    <button id="reset-btn" class="btn-danger">Reset All</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
